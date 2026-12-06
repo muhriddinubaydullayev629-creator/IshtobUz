@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IshtobUz</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #222;
+            text-align: center;
+        }
+        header {
+            background: #0756c9;
+            color: white;
+            padding: 25px;
+        }
+        h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+        .content {
+            padding: 50px 20px;
+        }
+        .card {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px #0001;
+        }
+        button {
+            background: #0756c9;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 17px;
+        }
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>IshtobUz</h1>
+        <p>Bizning rasmiy platformamiz</p>
+    </header>
+
+    <div class="content">
+        <div class="card">
+            <h2>IshtobUz ga xush kelibsiz!</h2>
+            <p>Yangi loyihamiz tez orada ishga tushadi.</p>
+            <button onclick="alert('IshtobUz saytiga xush kelibsiz!')">
+                Boshlash
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 IshtobUz. Barcha huquqlar himoyalangan.
+    </footer>
+</body>
+</html>
