@@ -1,71 +1,236 @@
 
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IshtobUz</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f3f6fa;
-            color: #222;
-            text-align: center;
-        }
-        header {
-            background: #0756c9;
-            color: white;
-            padding: 25px;
-        }
-        h1 {
-            margin: 0;
-            font-size: 32px;
-        }
-        .content {
-            padding: 50px 20px;
-        }
-        .card {
-            background: white;
-            max-width: 500px;
-            margin: auto;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 3px 12px #0001;
-        }
-        button {
-            background: #0756c9;
-            color: white;
-            border: none;
-            padding: 14px 28px;
-            border-radius: 8px;
-            font-size: 17px;
-        }
-        footer {
-            margin-top: 50px;
-            padding: 20px;
-            color: #777;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IshtobUz — Ish topish platformasi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172033}
+header{background:#123c75;color:white;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;background:white;padding:12px}
+button{border:0;border-radius:8px;padding:11px 16px;background:#1769d2;color:white;font-weight:bold;cursor:pointer}
+button:hover{opacity:.88}
+nav button{background:#e8eef8;color:#123c75}
+main{max-width:850px;margin:22px auto;padding:0 14px}
+section{background:white;padding:18px;margin-bottom:16px;border-radius:12px;box-shadow:0 2px 10px #0000000b}
+h2{margin-top:0;color:#123c75}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccd5e2;border-radius:8px;font-size:16px}
+textarea{min-height:90px}
+.job{border:1px solid #dce3ed;border-radius:10px;padding:14px;margin:12px 0}
+.job h3{margin:0 0 8px}
+.muted{color:#68758a;font-size:14px}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#68758a}
+.notice{background:#fff4d6;padding:12px;border-radius:8px;font-size:14px}
+</style>
 </head>
 <body>
-    <header>
-        <h1>IshtobUz</h1>
-        <p>Bizning rasmiy platformamiz</p>
-    </header>
 
-    <div class="content">
-        <div class="card">
-            <h2>IshtobUz ga xush kelibsiz!</h2>
-            <p>Yangi loyihamiz tez orada ishga tushadi.</p>
-            <button onclick="alert('IshtobUz saytiga xush kelibsiz!')">
-                Boshlash
-            </button>
-        </div>
-    </div>
+<header>
+<h1>IshtobUz</h1>
+<p>O‘zbekistonda ish topishning qulay va oson yo‘li</p>
+</header>
 
-    <footer>
-        © 2026 IshtobUz. Barcha huquqlar himoyalangan.
-    </footer>
+<nav>
+<button onclick="showPage('jobs')">Ish o‘rinlari</button>
+<button onclick="showPage('add')">Ish joylash</button>
+<button onclick="showPage('ads')">Reklama</button>
+<button onclick="showPage('admin')">Admin</button>
+</nav>
+
+<main>
+
+<section id="jobs">
+<h2>Bo‘sh ish o‘rinlari</h2>
+<input id="search" placeholder="Kasb yoki shahar bo‘yicha qidiring..." oninput="renderJobs()">
+<div id="jobList"></div>
+</section>
+
+<section id="add" class="hidden">
+<h2>Vakansiya joylash</h2>
+<p class="muted">Ish beruvchilar uchun: bitta e’lon narxi 15 000 so‘m.</p>
+<form onsubmit="submitJob(event)">
+<label>Korxona yoki tashkilot nomi</label>
+<input id="company" required>
+<label>Ish lavozimi</label>
+<input id="position" required>
+<label>Shahar yoki tuman</label>
+<input id="city" required>
+<label>Oylik maosh</label>
+<input id="salary" placeholder="Masalan: 4 000 000 so‘m">
+<label>Telefon raqami</label>
+<input id="phone" type="tel" required>
+<label>Ish haqida ma’lumot</label>
+<textarea id="description" required></textarea>
+<button type="submit">Moderatsiyaga yuborish</button>
+</form>
+<p class="notice">E’lon administrator tekshiruvidan keyin saytda ko‘rinadi. Hozircha bu demo versiyada haqiqiy to‘lov amalga oshirilmaydi.</p>
+</section>
+
+<section id="ads" class="hidden">
+<h2>Reklama joylashtirish</h2>
+<p>Korxonalar va tadbirkorlar reklama berish uchun ariza yuborishi mumkin.</p>
+<form onsubmit="submitAd(event)">
+<label>Korxona nomi</label>
+<input id="adCompany" required>
+<label>Telefon raqami</label>
+<input id="adPhone" required>
+<label>Reklama matni</label>
+<textarea id="adText" required></textarea>
+<label>Reklama turi</label>
+<select id="adType">
+<option>Yuqori banner — 100 000 so‘m / 7 kun</option>
+<option>Vakansiyalar orasida — 50 000 so‘m / 7 kun</option>
+<option>Kichik reklama — 30 000 so‘m / 7 kun</option>
+</select>
+<button type="submit">Reklama arizasini yuborish</button>
+</form>
+<p class="notice">Reklamalar qonunchilikka muvofiq tekshiriladi. Taqiqlangan yoki chalg‘ituvchi reklama joylashtirilmaydi. Bu demo versiyada to‘lov olinmaydi.</p>
+</section>
+
+<section id="admin" class="hidden">
+<h2>Admin paneli — demo</h2>
+<p class="notice">Diqqat: bu himoyalanmagan namoyish paneli. Uni internetda haqiqiy admin paneli sifatida ishlatmang.</p>
+<h3>Tekshiruvdagi vakansiyalar</h3>
+<div id="pendingJobs"></div>
+<h3>Tekshiruvdagi reklamalar</h3>
+<div id="pendingAds"></div>
+</section>
+
+</main>
+
+<footer>
+<strong>IshtobUz</strong><br>
+Ish izlovchilar uchun bepul platforma
+</footer>
+
+<script>
+const starterJobs = [
+ {id:1,company:"IshtobUz hamkorlari",position:"Sotuvchi",city:"Toshkent",salary:"Kelishiladi",phone:"",description:"Savdo do‘koniga sotuvchi kerak.",status:"approved"},
+ {id:2,company:"IshtobUz hamkorlari",position:"Operator",city:"Samarqand",salary:"3 000 000 so‘mdan",phone:"",description:"Kompyuterda ishlay oladigan operator kerak.",status:"approved"}
+];
+
+function getData(key, fallback){
+ try {
+  const value=JSON.parse(localStorage.getItem(key));
+  return value || fallback;
+ } catch(e){return fallback;}
+}
+let jobs=getData("ishtobuz_jobs",starterJobs);
+let ads=getData("ishtobuz_ads",[]);
+
+function save(){
+ localStorage.setItem("ishtobuz_jobs",JSON.stringify(jobs));
+ localStorage.setItem("ishtobuz_ads",JSON.stringify(ads));
+}
+
+function showPage(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ if(id==="admin") renderAdmin();
+ if(id==="jobs") renderJobs();
+}
+
+function safe(value){
+ return String(value||"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function renderJobs(){
+ const q=(document.getElementById("search")?.value||"").toLowerCase();
+ const list=jobs.filter(j=>j.status==="approved" &&
+ (j.position+" "+j.city+" "+j.company).toLowerCase().includes(q));
+ document.getElementById("jobList").innerHTML=list.length?list.map(j=>`
+ <div class="job">
+ <h3>${safe(j.position)}</h3>
+ <b>${safe(j.company)}</b>
+ <p>📍 ${safe(j.city)}</p>
+ <p>💰 ${safe(j.salary||"Kelishiladi")}</p>
+ <p>${safe(j.description)}</p>
+ ${j.phone?`<p>☎️ ${safe(j.phone)}</p>`:""}
+ </div>`).join(""):"<p>Hozircha mos ish topilmadi.</p>";
+}
+
+function submitJob(e){
+ e.preventDefault();
+ jobs.push({
+  id:Date.now(),
+  company:company.value,
+  position:position.value,
+  city:city.value,
+  salary:salary.value,
+  phone:phone.value,
+  description:description.value,
+  status:"pending"
+ });
+ save();
+ e.target.reset();
+ alert("Arizangiz yuborildi. Admin tekshiruvidan keyin e’lon ko‘rinadi.");
+ showPage("jobs");
+}
+
+function submitAd(e){
+ e.preventDefault();
+ ads.push({
+  id:Date.now(),
+  company:adCompany.value,
+  phone:adPhone.value,
+  text:adText.value,
+  type:adType.value,
+  status:"pending"
+ });
+ save();
+ e.target.reset();
+ alert("Reklama arizangiz tekshiruvga yuborildi.");
+}
+
+function renderAdmin(){
+ const pj=jobs.filter(j=>j.status==="pending");
+ const pa=ads.filter(a=>a.status==="pending");
+
+ document.getElementById("pendingJobs").innerHTML=pj.length?pj.map(j=>`
+ <div class="job">
+ <b>${safe(j.position)} — ${safe(j.company)}</b>
+ <p>${safe(j.city)} | ${safe(j.phone)}</p>
+ <p>${safe(j.description)}</p>
+ <button onclick="approveJob(${j.id})">Tasdiqlash</button>
+ <button onclick="rejectJob(${j.id})">Rad etish</button>
+ </div>`).join(""):"<p>Tekshiruvdagi vakansiya yo‘q.</p>";
+
+ document.getElementById("pendingAds").innerHTML=pa.length?pa.map(a=>`
+ <div class="job">
+ <b>${safe(a.company)}</b>
+ <p>${safe(a.text)}</p>
+ <p>${safe(a.type)}</p>
+ <button onclick="approveAd(${a.id})">Tasdiqlash</button>
+ <button onclick="rejectAd(${a.id})">Rad etish</button>
+ </div>`).join(""):"<p>Tekshiruvdagi reklama yo‘q.</p>";
+}
+
+function approveJob(id){
+ jobs=jobs.map(j=>j.id===id?{...j,status:"approved"}:j);
+ save();renderAdmin();renderJobs();
+}
+function rejectJob(id){
+ jobs=jobs.filter(j=>j.id!==id);
+ save();renderAdmin();
+}
+function approveAd(id){
+ ads=ads.map(a=>a.id===id?{...a,status:"approved"}:a);
+ save();renderAdmin();
+}
+function rejectAd(id){
+ ads=ads.filter(a=>a.id!==id);
+ save();renderAdmin();
+}
+
+renderJobs();
+</script>
 </body>
 </html>
